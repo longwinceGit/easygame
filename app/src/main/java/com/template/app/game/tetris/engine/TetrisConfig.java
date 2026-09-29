@@ -54,8 +54,21 @@ public final class TetrisConfig {
      */
     public static final int[] MULTI_BONUS = {0, 0, 200, 500, 900};
 
-    /** 连击奖励单位（第 n 连击奖励 = (n-1) × COMBO_UNIT × level） */
+    /**
+     * 连击奖励单位（第 n 连击奖励 = (n-1) × COMBO_UNIT × level）。
+     * <p>
+     * "什么算一次连击"由 {@link #COMBO_MIN_LINES} 定义，不是"消了行就算"。
+     */
     public static final int COMBO_UNIT = 50;
+
+    /**
+     * 计入连击的<b>最小单次消除行数</b>。
+     * <p>
+     * 连击奖励的是"一次性多消"，而不是"连续几次都消了行"：
+     * <b>连续两次各消 1 行只算两次普通消行，不算连击</b>。
+     * 取 2 与 {@link #MULTI_BONUS} 的起奖点（2 行起才有多行奖励）一致，语义统一。
+     */
+    public static final int COMBO_MIN_LINES = 2;
 
     /** 每消除多少行升 1 级 */
     public static final int LEVEL_LINES = 10;

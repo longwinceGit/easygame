@@ -320,7 +320,7 @@ public class ParkingFragment extends Fragment {
             return;
         }
         int cars = steps.size();
-        int bonus = ParkingConfig.SCORE_COMBO_PER_EXTRA * (cars - 1);
+        int bonus = ParkingConfig.SCORE_COMBO_PER_CAR * cars;
         binding.parkingView.startComboPopup(cars, bonus);
         soundManager.success();
         announce(getString(R.string.parking_combo_announce, cars, bonus));

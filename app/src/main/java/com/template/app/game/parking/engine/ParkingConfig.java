@@ -84,14 +84,17 @@ public final class ParkingConfig {
     public static final int SCORE_PER_LEVEL_UNIT = 100;
 
     /**
-     * 连击奖励：一次操作同时送走 ≥2 辆车时，每多送 1 辆额外加本值。
+     * 连击奖励：一次操作同时送走 ≥2 辆车时，<b>每辆车</b>加本值。
      * <p>
-     * 例：一次送走 3 辆 → 奖励 {@code SCORE_COMBO_PER_EXTRA × 2}。
+     * 例：一次送走 2 辆 → +200；3 辆 → +300；4 辆 → +400，<b>依次递增</b>。
+     * 量级参照：相当于 20 位乘客（每人 10 分）或 2 关的通关奖励，
+     * 让"一步送走多辆"成为值得专门规划的得分手段。
+     * <p>
      * 「一次操作」指一次 move / 移除 / 排序所触发的整轮接客结算
      * （{@link com.template.app.game.parking.engine.ParkingEngine#resolvePickup}），
      * 只有在该轮里真正开走的车才计入连击。
      */
-    public static final int SCORE_COMBO_PER_EXTRA = 50;
+    public static final int SCORE_COMBO_PER_CAR = 100;
 
     /** 关卡生成：布局重试上限。车多了、棋盘大了，重试成本高，但太多会让最坏耗时失控。 */
     public static final int GENERATOR_MAX_ATTEMPTS = 20;

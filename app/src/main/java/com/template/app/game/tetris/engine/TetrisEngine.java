@@ -136,9 +136,16 @@ public final class TetrisEngine {
             int bonusIndex = Math.min(clearedCount, TetrisConfig.MULTI_BONUS.length - 1);
             gained = (clearedCount * TetrisConfig.LINE_SCORE
                 + TetrisConfig.MULTI_BONUS[bonusIndex]) * level;
-            combo++;
-            if (combo >= 2) {
-                gained += (combo - 1) * TetrisConfig.COMBO_UNIT * level;
+            // 只有"一次消掉 ≥ COMBO_MIN_LINES 行"才算一次连击：
+            // 连击奖励的是一次性多消，连续两次各消 1 行只是两次普通消行，不累计。
+            if (clearedCount >= TetrisConfig.COMBO_MIN_LINES) {
+                combo++;
+                if (combo >= 2) {
+                    gained += (combo - 1) * TetrisConfig.COMBO_UNIT * level;
+                }
+            } else {
+                // 只消 1 行：基础分照给，但不计入连击并打断连击
+                combo = 0;
             }
             lines += clearedCount;
             level = lines / TetrisConfig.LEVEL_LINES + 1;
