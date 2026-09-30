@@ -182,8 +182,17 @@ class ParkingRenderer {
     // 入口
     // ==================================================================
 
-    void draw(Canvas canvas, ParkingEngine engine, ParkingAnimator anim, boolean removeMode) {
-        long now = SystemClock.uptimeMillis();
+    /**
+     * 绘制一帧。
+     *
+     * @param now 本帧时间戳，由调用方（{@code ParkingView.onDraw}）统一传入。
+     *            <b>整帧必须共用同一个 now</b>：若"清除动画"的判定与"是否继续刷新"
+     *            的判定各自取一次时间，可能在同一帧内出现
+     *            「绘制时动画未结束（画动画帧），判定时已结束（不再安排下一帧）」的矛盾，
+     *            画面就会永久停在动画末帧。
+     */
+    void draw(Canvas canvas, ParkingEngine engine, ParkingAnimator anim,
+              boolean removeMode, long now) {
         if (!anim.isMoveAnimating(now)) {
             anim.clearMove();
         }
@@ -203,8 +212,9 @@ class ParkingRenderer {
         drawComboPopup(canvas, anim, now);
     }
 
-    boolean isAnimating(ParkingAnimator anim) {
-        return anim.isAnimating(SystemClock.uptimeMillis());
+    /** 是否仍在播放动画。必须用与 {@link #draw} 相同的 {@code now}，否则会与绘制判定自相矛盾。 */
+    boolean isAnimating(ParkingAnimator anim, long now) {
+        return anim.isAnimating(now);
     }
 
     // ==================================================================

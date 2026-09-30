@@ -268,15 +268,23 @@ public class ParkingView extends View implements ParkingTouchHandler.Host {
         if (engine == null || geometry.cell <= 0) {
             return;
         }
-        renderer.draw(canvas, engine, anim, removeMode);
-        boolean animating = renderer.isAnimating(anim);
+        // 整帧共用一个时间戳：绘制判定与"是否继续刷新"的判定必须用同一时刻，
+        // 否则可能出现"这一帧画的是动画帧、却判定为不再刷新"，画面停在动画末帧。
+        long now = SystemClock.uptimeMillis();
+        renderer.draw(canvas, engine, anim, removeMode, now);
+        boolean animating = renderer.isAnimating(anim, now);
         // 动画从"在播"切到"停了"的那一刻，通知上层（弹窗等）。用 wasAnimating
         // 保证只触发一次，避免每帧都回调。
         if (wasAnimating && !animating && animationFinishedListener != null) {
             animationFinishedListener.onAnimationFinished();
         }
+        // 收尾帧兜底：动画刚停的这一帧，画面已切到最终静态状态
+        // （例如驶出的车已进接客区、车头转正为朝右），必须再安排一帧把它画出来。
+        // 否则一旦本次 post 的帧被丢弃（掉帧 / GC 停顿 / View 短暂不可见），
+        // 就再没有刷新机会，画面会永久停在动画末帧，表现为"车头没旋转过来"。
+        boolean justStopped = wasAnimating && !animating;
         wasAnimating = animating;
-        if (animating) {
+        if (animating || justStopped) {
             postInvalidateOnAnimation();
         }
     }
