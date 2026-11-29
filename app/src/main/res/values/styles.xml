@@ -36,27 +36,6 @@
     </style>
 
     <!-- ================================================================ -->
-    <!-- 底部导航样式                                                     -->
-    <!-- ================================================================ -->
-    <style name="Widget.Template.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
-        <item name="materialThemeOverlay">@style/ThemeOverlay.Template.BottomNav</item>
-        <item name="itemActiveIndicatorStyle">@style/Widget.Template.BottomNav.ActiveIndicator</item>
-        <item name="itemIconSize">@dimen/spacing_xxl</item>
-        <item name="labelVisibilityMode">labeled</item>
-    </style>
-
-    <style name="ThemeOverlay.Template.BottomNav" parent="">
-        <item name="colorSurface">@color/bg_card</item>
-        <item name="colorOnSurface">@color/text_title</item>
-        <item name="colorOnSurfaceVariant">@color/text_body_secondary</item>
-    </style>
-
-    <style name="Widget.Template.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/primary_container</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Template.Pill</item>
-    </style>
-
-    <!-- ================================================================ -->
     <!-- 形状令牌 (ShapeAppearance)                                      -->
     <!-- ================================================================ -->
     <style name="ShapeAppearance.Template.Small" parent="">

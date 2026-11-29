@@ -3,34 +3,18 @@ package com.template.app;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.navigation.NavController;
-import androidx.navigation.fragment.NavHostFragment;
-import androidx.navigation.ui.NavigationUI;
-
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 /**
- * 主 Activity，负责 Navigation Component 初始化与底部导航绑定。
+ * 应用唯一入口 Activity。
  * <p>
- * 使用 Navigation Component + BottomNavigation 实现 Fragment 间自动切换
- * 与回退栈管理。
+ * 本项目为空白模板：页面架构（Navigation / BottomNav / 单 Activity 多 Fragment 等）
+ * 由使用方自行设计，此处仅提供最小可运行的容器。
  */
 public class MainActivity extends AppCompatActivity {
-
-    private NavController navController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
-            .findFragmentById(R.id.nav_host_fragment);
-        if (navHost != null) {
-            navController = navHost.getNavController();
-
-            BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
-            NavigationUI.setupWithNavController(bottomNav, navController);
-        }
     }
 }

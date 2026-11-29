@@ -60,9 +60,5 @@
     <integer name="duration_fast">150</integer>
     <integer name="duration_normal">300</integer>
     <integer name="duration_slow">500</integer>
-    <!-- 消行闪烁时长（GDD 反馈矩阵） -->
-    <integer name="duration_clear">160</integer>
-    <!-- 得分浮字动画时长 -->
-    <integer name="duration_popup">900</integer>
 
 </resources>
